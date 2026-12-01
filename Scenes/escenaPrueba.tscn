@@ -34,17 +34,11 @@
 [ext_resource type="Texture2D" uid="uid://w7ya46oq4vgs" path="res://Assets/UI/AbejarReina1Contorno.svg" id="17_iks2i"]
 [ext_resource type="Texture2D" uid="uid://bqdyacmbrecbj" path="res://Assets/UI/BotonAtaqueResplandor.svg" id="18_ohwqx"]
 [ext_resource type="Texture2D" uid="uid://bqqvegxejtmfk" path="res://Assets/UI/BotonAtaqueDeshabilitado.svg" id="19_qwcee"]
+[ext_resource type="Texture2D" uid="uid://bi7bsh56vvfh3" path="res://Assets/PNGS/PanalFondo.png" id="27_kqika"]
 [ext_resource type="PackedScene" uid="uid://dmy12uh7vl5i5" path="res://Scenes/GuiaTutorial.tscn" id="28_7liu7"]
+[ext_resource type="Theme" uid="uid://bdoj7sopd4tvd" path="res://Assets/Resources/boton.tres" id="29_6yv8p"]
 [ext_resource type="Script" uid="uid://dj7v4kfj6lp15" path="res://Scripts/Visual/UI Scripts/Timers.cs" id="33_ohwqx"]
 [ext_resource type="FontFile" uid="uid://ef6gwpgjhw6x" path="res://Assets/Fonts/Times New Normal Regular.ttf" id="33_vu10v"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cvlkt"]
-bg_color = Color(0.39308554, 0.39308554, 0.39308533, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-border_color = Color(0.14044741, 0.14044747, 0.14044735, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ap8h6"]
 bg_color = Color(0.39308554, 0.39308554, 0.39308533, 1)
@@ -123,6 +117,7 @@ theme_override_font_sizes/font_size = 40
 text = "Pausa"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HUD/HUDSuperior" unique_id=230355480]
+visible = false
 layout_mode = 0
 offset_left = -916.0
 offset_top = -1016.0
@@ -716,6 +711,7 @@ texture_hover = ExtResource("16_0y31t")
 texture_disabled = ExtResource("19_qwcee")
 
 [node name="Feedback" type="Label" parent="HUD/HUDInferior" unique_id=2069663858]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -757,48 +753,54 @@ horizontal_alignment = 1
 [node name="MenuRadial" parent="HUD/HUDInferior" unique_id=1055766075 instance=ExtResource("13_gsowx")]
 layout_mode = 1
 
-[node name="MenuPausa" type="HBoxContainer" parent="HUD" unique_id=832009898]
-process_mode = 3
+[node name="MenuPausa" type="Control" parent="HUD" unique_id=1881921490]
 visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Imagenes" type="TextureRect" parent="HUD/MenuPausa" unique_id=2011556550]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -26.8375
-anchor_top = -16.4322
-anchor_right = -23.1125
-anchor_bottom = -9.7178
-offset_left = 1014.5
-offset_top = 25.287994
-offset_right = 1014.5
-offset_bottom = -25.287994
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -1060.0
+offset_right = 960.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1, 1.232)
+mouse_filter = 2
+texture = ExtResource("27_kqika")
+stretch_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MenuPausa" unique_id=832009898]
+process_mode = 3
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -11.6762495
+anchor_top = -12.8865
+anchor_right = 12.6762495
+anchor_bottom = -11.713501
+offset_left = -39.450012
+offset_top = 0.46002197
+offset_right = 39.450012
+offset_bottom = -0.45996094
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.62, 1.62)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_constants/separation = 50
+theme_override_constants/separation = 114
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="PausaBorder" type="PanelContainer" parent="HUD/MenuPausa" unique_id=2092116473]
+[node name="Continuar" type="PanelContainer" parent="HUD/MenuPausa/HBoxContainer" unique_id=262796824]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_cvlkt")
+theme = ExtResource("29_6yv8p")
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/MenuPausa/PausaBorder" unique_id=1616475637]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer" unique_id=1862946613]
-layout_mode = 2
-alignment = 1
-
-[node name="Continuar" type="PanelContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer" unique_id=262796824]
-layout_mode = 2
-
-[node name="ContinuarButton" type="Button" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Continuar" unique_id=399575051]
+[node name="ContinuarButton" type="Button" parent="HUD/MenuPausa/HBoxContainer/Continuar" unique_id=399575051]
 process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_cvlkt")
@@ -806,46 +808,50 @@ theme_override_font_sizes/font_size = 28
 action_mode = 0
 text = "Continuar"
 
-[node name="Ajustes" type="PanelContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer" unique_id=1048416280]
+[node name="Ajustes" type="PanelContainer" parent="HUD/MenuPausa/HBoxContainer" unique_id=1048416280]
 layout_mode = 2
+theme = ExtResource("29_6yv8p")
 
-[node name="AjustesButton" type="Button" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Ajustes" unique_id=378474905]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_cvlkt")
-theme_override_font_sizes/font_size = 28
-action_mode = 0
-text = "      Ajustes      "
-
-[node name="Tutorial" type="PanelContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer" unique_id=1004500220]
-layout_mode = 2
-
-[node name="TutorialBoton" type="Button" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Tutorial" unique_id=10692785]
+[node name="AjustesButton" type="Button" parent="HUD/MenuPausa/HBoxContainer/Ajustes" unique_id=378474905]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_cvlkt")
 theme_override_font_sizes/font_size = 28
 action_mode = 0
-text = "Tutorial"
+text = " Ajustes  "
 
-[node name="Reiniciar" type="PanelContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer" unique_id=1336349814]
+[node name="Tutorial" type="PanelContainer" parent="HUD/MenuPausa/HBoxContainer" unique_id=1004500220]
 layout_mode = 2
+theme = ExtResource("29_6yv8p")
 
-[node name="ReiniciarButton" type="Button" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Reiniciar" unique_id=266559482]
+[node name="TutorialBoton" type="Button" parent="HUD/MenuPausa/HBoxContainer/Tutorial" unique_id=10692785]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_cvlkt")
+theme_override_font_sizes/font_size = 28
+action_mode = 0
+text = " Tutorial  "
+
+[node name="Reiniciar" type="PanelContainer" parent="HUD/MenuPausa/HBoxContainer" unique_id=1336349814]
+layout_mode = 2
+theme = ExtResource("29_6yv8p")
+
+[node name="ReiniciarButton" type="Button" parent="HUD/MenuPausa/HBoxContainer/Reiniciar" unique_id=266559482]
 process_mode = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_cvlkt")
 theme_override_font_sizes/font_size = 28
 action_mode = 0
-text = "Reiniciar"
+text = " Reiniciar "
 
-[node name="MenuPrincipal" type="PanelContainer" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer" unique_id=594455706]
+[node name="MenuPrincipal" type="PanelContainer" parent="HUD/MenuPausa/HBoxContainer" unique_id=594455706]
 layout_mode = 2
+theme = ExtResource("29_6yv8p")
 
-[node name="MenuPrincipalButton" type="Button" parent="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/MenuPrincipal" unique_id=2081269028]
+[node name="MenuPrincipalButton" type="Button" parent="HUD/MenuPausa/HBoxContainer/MenuPrincipal" unique_id=2081269028]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_cvlkt")
 theme_override_font_sizes/font_size = 28
 action_mode = 0
-text = "Salir"
+text = "   Salir   "
 
 [node name="ConfirmacionReiniciar" type="PanelContainer" parent="HUD" unique_id=738415298]
 visible = false
@@ -1376,7 +1382,7 @@ tablero = NodePath("../Tablero")
 replication_config = SubResource("SceneReplicationConfig_2gfcn")
 
 [connection signal="pressed" from="HUD/HUDInferior/Dado/DadoButton" to="HUD" method="MostrarResultadoDado"]
-[connection signal="pressed" from="HUD/MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Ajustes/AjustesButton" to="HUD" method="Ajustes"]
+[connection signal="pressed" from="HUD/MenuPausa/HBoxContainer/Ajustes/AjustesButton" to="HUD" method="Ajustes"]
 [connection signal="item_selected" from="HUD/Ajustes/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/Margin3/ModosDisponibles" to="HUD" method="CambiarModoDePantalla"]
 [connection signal="item_selected" from="HUD/Ajustes/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/Margin5/ResolucionesDisponibles" to="HUD" method="CambiarResolucionDePantalla"]
 [connection signal="pressed" from="HUD/Ajustes/VBoxContainer/Margin4/Aceptar/AceptarButton" to="HUD" method="AceptarConfigAudio"]

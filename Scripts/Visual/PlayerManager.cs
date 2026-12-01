@@ -58,6 +58,14 @@ public partial class PlayerManager : Node3D
 			secretito.Visible = true;
 		}
 
+		if (@event.IsActionPressed("mouseEscondido")){
+			Input.MouseMode = Input.MouseModeEnum.Hidden;
+		}
+
+		if (@event.IsActionPressed("mouseVisible")){
+			Input.MouseMode = Input.MouseModeEnum.Visible;
+		}
+
 		if (!@event.IsActionPressed("move")) return; 
 
 		if (GetViewport().GuiGetHoveredControl() != null) return;

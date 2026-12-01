@@ -10,7 +10,7 @@ public partial class GameUI : UIBase {
 	[Export] public PanelContainer panelFueraDeJuego;
 	[Export] public PlayerManager playerManager;
 	public PanelContainer containerPausa;
-	public HBoxContainer uiPausa;
+	public Control uiPausa;
 	public bool hayJugadorVictorioso = false;
 	public bool reinicioConfirmado = false;
 	public Button botonContinuar;
@@ -128,18 +128,18 @@ public partial class GameUI : UIBase {
 	}
 	
 	private void InicializarGameUI(){
-		uiPausa = GetNode<HBoxContainer>("MenuPausa");
+		uiPausa = GetNode<Control>("MenuPausa");
 		confirmacionSalir = GetNode<PanelContainer>("ConfirmacionSalir");
 		confirmacionReiniciar = GetNode<PanelContainer>("ConfirmacionReiniciar");
 		panelFueraDeJuego = GetNode<PanelContainer>("PanelFueraDeJuego");
 		var tutorial = GetNodeOrNull<TutorialUI>("GuiaTutorial");
 
-		botonContinuar = GetNode<Button>("MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Continuar/ContinuarButton");
-		botonMenuPrincipal = GetNode<Button>("MenuPausa/PausaBorder/MarginContainer/VBoxContainer/MenuPrincipal/MenuPrincipalButton");
-		botonReiniciarPartida = GetNode<Button>("MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Reiniciar/ReiniciarButton");
-		botonTutorial = GetNodeOrNull<Button>("MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Tutorial/TutorialBoton");
+		botonContinuar = GetNode<Button>("MenuPausa/HBoxContainer/Continuar/ContinuarButton");
+		botonMenuPrincipal = GetNode<Button>("MenuPausa/HBoxContainer/MenuPrincipal/MenuPrincipalButton");
+		botonReiniciarPartida = GetNode<Button>("MenuPausa/HBoxContainer/Reiniciar/ReiniciarButton");
+		botonTutorial = GetNodeOrNull<Button>("MenuPausa/HBoxContainer/Tutorial/TutorialBoton");
 
-		var contenedorReiniciarPausa = GetNodeOrNull<Control>("MenuPausa/PausaBorder/MarginContainer/VBoxContainer/Reiniciar");
+		var contenedorReiniciarPausa = GetNodeOrNull<Control>("MenuPausa/HBoxContainer/Reiniciar");
 		if (contenedorReiniciarPausa != null){
 			contenedorReiniciarPausa.Visible = !GameManager.Instance.modoMultiplayer;
 		}
