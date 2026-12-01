@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://qfrxrbu02d6m"]
+
+[ext_resource type="Texture2D" uid="uid://cjbxbfc5wbbpd" path="res://Assets/PNGS/Abejorro.png" id="1_2o727"]
+[ext_resource type="Texture2D" uid="uid://emi0q1d6bymi" path="res://Assets/PNGS/BloqueDeDialogo.png" id="2_uo1fs"]
+
+[sub_resource type="Animation" id="Animation_2o727"]
+resource_name = "AparicionAbejorro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Abejorro:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1416, 1400), Vector2(1416, 185), Vector2(1416, 245)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Abejorro:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.06, 0.06), Vector2(0.9, 0.9), Vector2(0.875, 0.875)]
+}
+
+[sub_resource type="Animation" id="Animation_uo1fs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Abejorro:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1415.9999, 399.99997)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Abejorro:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.875, 0.875)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uo1fs"]
+_data = {
+&"AparicionAbejorro": SubResource("Animation_2o727"),
+&"RESET": SubResource("Animation_uo1fs")
+}
+
+[node name="Tutorial" type="Node3D" unique_id=549536108]
+
+[node name="UI" type="Control" parent="." unique_id=1385027343]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Abejorro" type="TextureRect" parent="UI" unique_id=993262232]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7374999
+anchor_top = 0.37037033
+anchor_right = 1.0521765
+anchor_bottom = 1.1350446
+offset_left = 0.00012207031
+offset_right = 73.24988
+offset_bottom = 100.11926
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -0.12391838
+scale = Vector2(0.875, 0.875)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("1_2o727")
+metadata/_edit_use_anchors_ = true
+
+[node name="BloqueDialogo" type="TextureRect" parent="UI" unique_id=1883824390]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19583334
+anchor_top = 0.7027778
+anchor_right = 0.7348958
+anchor_bottom = 0.9851852
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_uo1fs")
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1912656942]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_uo1fs")
+autoplay = &"AparicionAbejorro"
